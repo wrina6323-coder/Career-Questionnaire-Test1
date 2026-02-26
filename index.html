@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职业倾向测试问卷（精准版）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #444;
+            margin: 20px 0 15px;
+            font-size: 18px;
+        }
+        .question {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .question p {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .options label {
+            padding: 8px 15px;
+            background: #e9e9e9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .options label:hover {
+            background: #d0d0d0;
+        }
+        .options input:checked + label {
+            background: #409eff;
+            color: white;
+        }
+        .options input {
+            display: none;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #409eff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #337ecc;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            display: none;
+        }
+        #result h3 {
+            color: #2d6a4f;
+            margin-bottom: 15px;
+        }
+        #result .career {
+            color: #e67700;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        #result .reason {
+            line-height: 1.8;
+        }
+        /* 新增：维度分数展示 */
+        #dimensionScores {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+        #dimensionScores p {
+            margin: 5px 0;
+        }
+        #dimensionScores span {
+            font-weight: bold;
+            color: #409eff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>职业倾向测试问卷（精准版）</h1>
+        <h2>请根据以下具体情景，选择最符合你真实想法的选项（A=非常符合，B=比较符合，C=一般，D=不太符合，E=完全不符合）</h2>
+        
+        <!-- 测试题目（30道情景版） -->
+        <div id="questions">
+            <!-- 研究型(I)：5题 -->
+            <div class="question">
+                <p>1. 团队项目结束后，你主动整理数据，分析项目成败的核心逻辑和规律，而非只关注结果。</p>
+                <div class="options">
+                    <input type="radio" name="q1" id="q1a" value="5" required>
+                    <label for="q1a">A</label>
+                    <input type="radio" name="q1" id="q1b" value="4">
+                    <label for="q1b">B</label>
+                    <input type="radio" name="q1" id="q1c" value="3">
+                    <label for="q1c">C</label>
+                    <input type="radio" name="q1" id="q1d" value="2">
+                    <label for="q1d">D</label>
+                    <input type="radio" name="q1" id="q1e" value="1">
+                    <label for="q1e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. 看到热门新闻时，你会主动查证信息来源、分析背后的原因，而非只看表面内容。</p>
+                <div class="options">
+                    <input type="radio" name="q2" id="q2a" value="5" required>
+                    <label for="q2a">A</label>
+                    <input type="radio" name="q2" id="q2b" value="4">
+                    <label for="q2b">B</label>
+                    <input type="radio" name="q2" id="q2c" value="3">
+                    <label for="q2c">C</label>
+                    <input type="radio" name="q2" id="q2d" value="2">
+                    <label for="q2d">D</label>
+                    <input type="radio" name="q2" id="q2e" value="1">
+                    <label for="q2e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. 遇到复杂问题时，你会先拆解问题、观察关键环节，再总结规律找解决方案。</p>
+                <div class="options">
+                    <input type="radio" name="q3" id="q3a" value="5" required>
+                    <label for="q3a">A</label>
+                    <input type="radio" name="q3" id="q3b" value="4">
+                    <label for="q3b">B</label>
+                    <input type="radio" name="q3" id="q3c" value="3">
+                    <label for="q3c">C</label>
+                    <input type="radio" name="q3" id="q3d" value="2">
+                    <label for="q3d">D</label>
+                    <input type="radio" name="q3" id="q3e" value="1">
+                    <label for="q3e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>4. 面对新领域的知识，你愿意花数小时深入研究，直到理解核心原理而非浅尝辄止。</p>
+                <div class="options">
+                    <input type="radio" name="q4" id="q4a" value="5" required>
+                    <label for="q4a">A</label>
+                    <input type="radio" name="q4" id="q4b" value="4">
+                    <label for="q4b">B</label>
+                    <input type="radio" name="q4" id="q4c" value="3">
+                    <label for="q4c">C</label>
+                    <input type="radio" name="q4" id="q4d" value="2">
+                    <label for="q4d">D</label>
+                    <input type="radio" name="q4" id="q4e" value="1">
+                    <label for="q4e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>5. 开会时你更关注方案的逻辑漏洞，而非是否符合多数人的意见。</p>
+                <div class="options">
+                    <input type="radio" name="q5" id="q5a" value="5" required>
+                    <label for="q5a">A</label>
+                    <input type="radio" name="q5" id="q5b" value="4">
+                    <label for="q5b">B</label>
+                    <input type="radio" name="q5" id="q5c" value="3">
+                    <label for="q5c">C</label>
+                    <input type="radio" name="q5" id="q5d" value="2">
+                    <label for="q5d">D</label>
+                    <input type="radio" name="q5" id="q5e" value="1">
+                    <label for="q5e">E</label>
+                </div>
+            </div>
+
+            <!-- 社会型(S)：5题 -->
+            <div class="question">
+                <p>6. 同事因工作压力大情绪低落时，你会主动倾听并给出实际建议，而非只是简单安慰。</p>
+                <div class="options">
+                    <input type="radio" name="q6" id="q6a" value="5" required>
+                    <label for="q6a">A</label>
+                    <input type="radio" name="q6" id="q6b" value="4">
+                    <label for="q6b">B</label>
+                    <input type="radio" name="q6" id="q6c" value="3">
+                    <label for="q6c">C</label>
+                    <input type="radio" name="q6" id="q6d" value="2">
+                    <label for="q6d">D</label>
+                    <input type="radio" name="q6" id="q6e" value="1">
+                    <label for="q6e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>7. 参加行业交流会，你能快速和陌生人建立话题，主动交换联系方式并保持后续沟通。</p>
+                <div class="options">
+                    <input type="radio" name="q7" id="q7a" value="5" required>
+                    <label for="q7a">A</label>
+                    <input type="radio" name="q7" id="q7b" value="4">
+                    <label for="q7b">B</label>
+                    <input type="radio" name="q7" id="q7c" value="3">
+                    <label for="q7c">C</label>
+                    <input type="radio" name="q7" id="q7d" value="2">
+                    <label for="q7d">D</label>
+                    <input type="radio" name="q7" id="q7e" value="1">
+                    <label for="q7e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>8. 周末休息时，你更愿意独自看书/做事，而非参加多人聚会（反向计分）。</p>
+                <div class="options">
+                    <input type="radio" name="q8" id="q8a" value="1" required>
+                    <label for="q8a">A</label>
+                    <input type="radio" name="q8" id="q8b" value="2">
+                    <label for="q8b">B</label>
+                    <input type="radio" name="q8" id="q8c" value="3">
+                    <label for="q8c">C</label>
+                    <input type="radio" name="q8" id="q8d" value="4">
+                    <label for="q8d">D</label>
+                    <input type="radio" name="q8" id="q8e" value="5">
+                    <label for="q8e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>9. 团队讨论方案时，你能清晰表达观点，并说服他人认同你的思路。</p>
+                <div class="options">
+                    <input type="radio" name="q9" id="q9a" value="5" required>
+                    <label for="q9a">A</label>
+                    <input type="radio" name="q9" id="q9b" value="4">
+                    <label for="q9b">B</label>
+                    <input type="radio" name="q9" id="q9c" value="3">
+                    <label for="q9c">C</label>
+                    <input type="radio" name="q9" id="q9d" value="2">
+                    <label for="q9d">D</label>
+                    <input type="radio" name="q9" id="q9e" value="1">
+                    <label for="q9e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>10. 看到同事遇到工作困难，你会主动分享自己的经验帮助其解决问题。</p>
+                <div class="options">
+                    <input type="radio" name="q10" id="q10a" value="5" required>
+                    <label for="q10a">A</label>
+                    <input type="radio" name="q10" id="q10b" value="4">
+                    <label for="q10b">B</label>
+                    <input type="radio" name="q10" id="q10c" value="3">
+                    <label for="q10c">C</label>
+                    <input type="radio" name="q10" id="q10d" value="2">
+                    <label for="q10d">D</label>
+                    <input type="radio" name="q10" id="q10e" value="1">
+                    <label for="q10e">E</label>
+                </div>
+            </div>
+
+            <!-- 艺术型(A)：5题 -->
+            <div class="question">
+                <p>11. 公司要求做产品介绍PPT，你会花额外时间设计排版、优化表达，让内容更有吸引力。</p>
+                <div class="options">
+                    <input type="radio" name="q11" id="q11a" value="5" required>
+                    <label for="q11a">A</label>
+                    <input type="radio" name="q11" id="q11b" value="4">
+                    <label for="q11b">B</label>
+                    <input type="radio" name="q11" id="q11c" value="3">
+                    <label for="q11c">C</label>
+                    <input type="radio" name="q11" id="q11d" value="2">
+                    <label for="q11d">D</label>
+                    <input type="radio" name="q11" id="q11e" value="1">
+                    <label for="q11e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>12. 布置办公区域时，你会注重色彩搭配、物品摆放的美感，而非只追求实用。</p>
+                <div class="options">
+                    <input type="radio" name="q12" id="q12a" value="5" required>
+                    <label for="q12a">A</label>
+                    <input type="radio" name="q12" id="q12b" value="4">
+                    <label for="q12b">B</label>
+                    <input type="radio" name="q12" id="q12c" value="3">
+                    <label for="q12c">C</label>
+                    <input type="radio" name="q12" id="q12d" value="2">
+                    <label for="q12d">D</label>
+                    <input type="radio" name="q12" id="q12e" value="1">
+                    <label for="q12e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>13. 工作内容重复3个月后，你会主动申请参与新项目，而非继续做熟悉的工作。</p>
+                <div class="options">
+                    <input type="radio" name="q13" id="q13a" value="5" required>
+                    <label for="q13a">A</label>
+                    <input type="radio" name="q13" id="q13b" value="4">
+                    <label for="q13b">B</label>
+                    <input type="radio" name="q13" id="q13c" value="3">
+                    <label for="q13c">C</label>
+                    <input type="radio" name="q13" id="q13d" value="2">
+                    <label for="q13d">D</label>
+                    <input type="radio" name="q13" id="q13e" value="1">
+                    <label for="q13e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>14. 工作中，你更愿意自主安排时间和节奏，而非严格按照固定的上下班和流程执行。</p>
+                <div class="options">
+                    <input type="radio" name="q14" id="q14a" value="5" required>
+                    <label for="q14a">A</label>
+                    <input type="radio" name="q14" id="q14b" value="4">
+                    <label for="q14b">B</label>
+                    <input type="radio" name="q14" id="q14c" value="3">
+                    <label for="q14c">C</label>
+                    <input type="radio" name="q14" id="q14d" value="2">
+                    <label for="q14d">D</label>
+                    <input type="radio" name="q14" id="q14e" value="1">
+                    <label for="q14e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>15. 解决问题时，你更倾向于尝试创新方法，而非沿用传统的解决方案。</p>
+                <div class="options">
+                    <input type="radio" name="q15" id="q15a" value="5" required>
+                    <label for="q15a">A</label>
+                    <input type="radio" name="q15" id="q15b" value="4">
+                    <label for="q15b">B</label>
+                    <input type="radio" name="q15" id="q15c" value="3">
+                    <label for="q15c">C</label>
+                    <input type="radio" name="q15" id="q15d" value="2">
+                    <label for="q15d">D</label>
+                    <input type="radio" name="q15" id="q15e" value="1">
+                    <label for="q15e">E</label>
+                </div>
+            </div>
+
+            <!-- 现实型(R)：5题 -->
+            <div class="question">
+                <p>16. 家里的家电出故障，你优先尝试自己拆解排查问题，而非直接找维修师傅。</p>
+                <div class="options">
+                    <input type="radio" name="q16" id="q16a" value="5" required>
+                    <label for="q16a">A</label>
+                    <input type="radio" name="q16" id="q16b" value="4">
+                    <label for="q16b">B</label>
+                    <input type="radio" name="q16" id="q16c" value="3">
+                    <label for="q16c">C</label>
+                    <input type="radio" name="q16" id="q16d" value="2">
+                    <label for="q16d">D</label>
+                    <input type="radio" name="q16" id="q16e" value="1">
+                    <label for="q16e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>17. 面对抽象的理论问题，你更愿意落地成具体的方案/工具，而非只停留在讨论层面。</p>
+                <div class="options">
+                    <input type="radio" name="q17" id="q17a" value="5" required>
+                    <label for="q17a">A</label>
+                    <input type="radio" name="q17" id="q17b" value="4">
+                    <label for="q17b">B</label>
+                    <input type="radio" name="q17" id="q17c" value="3">
+                    <label for="q17c">C</label>
+                    <input type="radio" name="q17" id="q17d" value="2">
+                    <label for="q17d">D</label>
+                    <input type="radio" name="q17" id="q17e" value="1">
+                    <label for="q17e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>18. 你更愿意做能看到实际成果的工作（如做出产品、完成实物），而非纯脑力的抽象工作。</p>
+                <div class="options">
+                    <input type="radio" name="q18" id="q18a" value="5" required>
+                    <label for="q18a">A</label>
+                    <input type="radio" name="q18" id="q18b" value="4">
+                    <label for="q18b">B</label>
+                    <input type="radio" name="q18" id="q18c" value="3">
+                    <label for="q18c">C</label>
+                    <input type="radio" name="q18" id="q18d" value="2">
+                    <label for="q18d">D</label>
+                    <input type="radio" name="q18" id="q18e" value="1">
+                    <label for="q18e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>19. 学习新技能时，你更喜欢“边做边学”，而非先看理论再实践。</p>
+                <div class="options">
+                    <input type="radio" name="q19" id="q19a" value="5" required>
+                    <label for="q19a">A</label>
+                    <input type="radio" name="q19" id="q19b" value="4">
+                    <label for="q19b">B</label>
+                    <input type="radio" name="q19" id="q19c" value="3">
+                    <label for="q19c">C</label>
+                    <input type="radio" name="q19" id="q19d" value="2">
+                    <label for="q19d">D</label>
+                    <input type="radio" name="q19" id="q19e" value="1">
+                    <label for="q19e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>20. 你更享受动手完成任务的过程，而非仅仅规划任务的环节。</p>
+                <div class="options">
+                    <input type="radio" name="q20" id="q20a" value="5" required>
+                    <label for="q20a">A</label>
+                    <input type="radio" name="q20" id="q20b" value="4">
+                    <label for="q20b">B</label>
+                    <input type="radio" name="q20" id="q20c" value="3">
+                    <label for="q20c">C</label>
+                    <input type="radio" name="q20" id="q20d" value="2">
+                    <label for="q20d">D</label>
+                    <input type="radio" name="q20" id="q20e" value="1">
+                    <label for="q20e">E</label>
+                </div>
+            </div>
+
+            <!-- 企业型(E)：5题 -->
+            <div class="question">
+                <p>21. 部门组织团建，你主动制定流程、分配任务、协调人员，让活动高效落地。</p>
+                <div class="options">
+                    <input type="radio" name="q21" id="q21a" value="5" required>
+                    <label for="q21a">A</label>
+                    <input type="radio" name="q21" id="q21b" value="4">
+                    <label for="q21b">B</label>
+                    <input type="radio" name="q21" id="q21c" value="3">
+                    <label for="q21c">C</label>
+                    <input type="radio" name="q21" id="q21d" value="2">
+                    <label for="q21d">D</label>
+                    <input type="radio" name="q21" id="q21e" value="1">
+                    <label for="q21e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>22. 公司竞聘新项目负责人，你主动报名，即使对手比你经验丰富也愿意尝试。</p>
+                <div class="options">
+                    <input type="radio" name="q22" id="q22a" value="5" required>
+                    <label for="q22a">A</label>
+                    <input type="radio" name="q22" id="q22b" value="4">
+                    <label for="q22b">B</label>
+                    <input type="radio" name="q22" id="q22c" value="3">
+                    <label for="q22c">C</label>
+                    <input type="radio" name="q22" id="q22d" value="2">
+                    <label for="q22d">D</label>
+                    <input type="radio" name="q22" id="q22e" value="1">
+                    <label for="q22e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>23. 项目遇到瓶颈时，你主动站出来制定解决方案，带领团队推进任务完成。</p>
+                <div class="options">
+                    <input type="radio" name="q23" id="q23a" value="5" required>
+                    <label for="q23a">A</label>
+                    <input type="radio" name="q23" id="q23b" value="4">
+                    <label for="q23b">B</label>
+                    <input type="radio" name="q23" id="q23c" value="3">
+                    <label for="q23c">C</label>
+                    <input type="radio" name="q23" id="q23d" value="2">
+                    <label for="q23d">D</label>
+                    <input type="radio" name="q23" id="q23e" value="1">
+                    <label for="q23e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>24. 你希望工作有明确的晋升路径，愿意为了更高的职位承担更多责任。</p>
+                <div class="options">
+                    <input type="radio" name="q24" id="q24a" value="5" required>
+                    <label for="q24a">A</label>
+                    <input type="radio" name="q24" id="q24b" value="4">
+                    <label for="q24b">B</label>
+                    <input type="radio" name="q24" id="q24c" value="3">
+                    <label for="q24c">C</label>
+                    <input type="radio" name="q24" id="q24d" value="2">
+                    <label for="q24d">D</label>
+                    <input type="radio" name="q24" id="q24e" value="1">
+                    <label for="q24e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>25. 面对重要决策，你能快速拍板并承担决策带来的后果，而非犹豫不决。</p>
+                <div class="options">
+                    <input type="radio" name="q25" id="q25a" value="5" required>
+                    <label for="q25a">A</label>
+                    <input type="radio" name="q25" id="q25b" value="4">
+                    <label for="q25b">B</label>
+                    <input type="radio" name="q25" id="q25c" value="3">
+                    <label for="q25c">C</label>
+                    <input type="radio" name="q25" id="q25d" value="2">
+                    <label for="q25d">D</label>
+                    <input type="radio" name="q25" id="q25e" value="1">
+                    <label for="q25e">E</label>
+                </div>
+            </div>
+
+            <!-- 常规型(C)：5题 -->
+            <div class="question">
+                <p>26. 找工作时，你优先选择流程规范、薪资稳定的公司，而非创业型/变动大的公司。</p>
+                <div class="options">
+                    <input type="radio" name="q26" id="q26a" value="5" required>
+                    <label for="q26a">A</label>
+                    <input type="radio" name="q26" id="q26b" value="4">
+                    <label for="q26b">B</label>
+                    <input type="radio" name="q26" id="q26c" value="3">
+                    <label for="q26c">C</label>
+                    <input type="radio" name="q26" id="q26d" value="2">
+                    <label for="q26d">D</label>
+                    <input type="radio" name="q26" id="q26e" value="1">
+                    <label for="q26e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>27. 提交工作报告前，你会反复核对数据和格式，确保没有任何错别字或错误。</p>
+                <div class="options">
+                    <input type="radio" name="q27" id="q27a" value="5" required>
+                    <label for="q27a">A</label>
+                    <input type="radio" name="q27" id="q27b" value="4">
+                    <label for="q27b">B</label>
+                    <input type="radio" name="q27" id="q27c" value="3">
+                    <label for="q27c">C</label>
+                    <input type="radio" name="q27" id="q27d" value="2">
+                    <label for="q27d">D</label>
+                    <input type="radio" name="q27" id="q27e" value="1">
+                    <label for="q27e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>28. 处理工作任务时，你会严格按照公司流程和标准执行，而非随意调整步骤。</p>
+                <div class="options">
+                    <input type="radio" name="q28" id="q28a" value="5" required>
+                    <label for="q28a">A</label>
+                    <input type="radio" name="q28" id="q28b" value="4">
+                    <label for="q28b">B</label>
+                    <input type="radio" name="q28" id="q28c" value="3">
+                    <label for="q28c">C</label>
+                    <input type="radio" name="q28" id="q28d" value="2">
+                    <label for="q28d">D</label>
+                    <input type="radio" name="q28" id="q28e" value="1">
+                    <label for="q28e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>29. 接手新工作时，你会先制定详细的计划和时间表，再开始执行任务。</p>
+                <div class="options">
+                    <input type="radio" name="q29" id="q29a" value="5" required>
+                    <label for="q29a">A</label>
+                    <input type="radio" name="q29" id="q29b" value="4">
+                    <label for="q29b">B</label>
+                    <input type="radio" name="q29" id="q29c" value="3">
+                    <label for="q29c">C</label>
+                    <input type="radio" name="q29" id="q29d" value="2">
+                    <label for="q29d">D</label>
+                    <input type="radio" name="q29" id="q29e" value="1">
+                    <label for="q29e">E</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>30. 你更愿意做有明确规则和标准的工作，而非需要频繁创新、无固定流程的工作。</p>
+                <div class="options">
+                    <input type="radio" name="q30" id="q30a" value="5" required>
+                    <label for="q30a">A</label>
+                    <input type="radio" name="q30" id="q30b" value="4">
+                    <label for="q30b">B</label>
+                    <input type="radio" name="q30" id="q30c" value="3">
+                    <label for="q30c">C</label>
+                    <input type="radio" name="q30" id="q30d" value="2">
+                    <label for="q30d">D</label>
+                    <input type="radio" name="q30" id="q30e" value="1">
+                    <label for="q30e">E</label>
+                </div>
+            </div>
+        </div>
+
+        <button id="submitBtn">提交测试，查看结果</button>
+
+        <!-- 维度分数展示 -->
+        <div id="dimensionScores">
+            <h4>你的6大职业维度得分：</h4>
+            <p>现实型(R)：<span id="scoreR"></span> 分</p>
+            <p>研究型(I)：<span id="scoreI"></span> 分</p>
+            <p>艺术型(A)：<span id="scoreA"></span> 分</p>
+            <p>社会型(S)：<span id="scoreS"></span> 分</p>
+            <p>企业型(E)：<span id="scoreE"></span> 分</p>
+            <p>常规型(C)：<span id="scoreC"></span> 分</p>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div id="result">
+            <h3>你的职业倾向测试结果</h3>
+            <p><strong>你的核心职业倾向：</strong><span id="tendency"></span></p>
+            <p class="career"><strong>适合你的职业：</strong><span id="career"></span></p>
+            <p class="reason"><strong>适合的原因：</strong><span id="reason"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // 职业倾向配置（新增部分组合，覆盖更多维度）
+        const careerConfig = {
+            'R+I': {
+                career: '工程师、技术员、程序员、数据分析、机械/电子、医护技术、实验员',
+                reason: '你动手能力强，喜欢实操，同时逻辑清晰、爱钻研问题。不喜欢虚的，偏爱用技术和方法解决实际问题，做事严谨可靠，适合技术、理工、研发类岗位。'
+            },
+            'R+C': {
+                career: '运维、工程施工、会计助理、行政技术、质检、护士、技工',
+                reason: '你踏实稳重，喜欢稳定、有流程、可预期的工作。动手能力强，做事细致有耐心，适合需要规范、重复但重要的技术与实务工作。'
+            },
+            'I+A': {
+                career: '策划、产品、文案、设计、心理咨询、研究员、内容创作',
+                reason: '你思维深刻，喜欢思考本质，又有创意和审美。擅长把复杂问题变简单、把想法变成作品，适合需要思考+表达的创意/知识类工作。'
+            },
+            'I+E': {
+                career: '咨询、分析师、管理培训生、产品经理、运营、讲师',
+                reason: '你逻辑强、会分析，又有野心、敢影响他人。既能研究问题，又能推动结果，非常适合管理、商业、策略类岗位。'
+            },
+            'A+S': {
+                career: '新媒体、博主、教师、培训师、设计师、文案、心理咨询',
+                reason: '你情感细腻、有表达欲，又喜欢帮助别人。擅长用创意温暖、影响他人，适合教育、文化、内容、服务类工作。'
+            },
+            'A+E': {
+                career: '广告、公关、品牌、市场、自媒体、策划、销售管理',
+                reason: '你有创意、敢表达，又有目标感和影响力。适合把想法变成生意、把内容做成影响力的商业创意岗位。'
+            },
+            'S+E': {
+                career: 'HR、管理、销售、客服主管、培训、公关、运营',
+                reason: '你擅长与人打交道，懂人心，又有领导力。适合管人、管事、沟通协调、推动团队的管理与服务类工作。'
+            },
+            'S+C': {
+                career: '行政、人事、文员、护士、教师、客服、后勤',
+                reason: '你温和耐心，喜欢帮助人，做事有条理。适合稳定、有秩序、需要细心与人打交道的服务与支持类工作。'
+            },
+            'E+C': {
+                career: '财务主管、行政主管、项目管理、运营管理、公务员',
+                reason: '你有目标感、敢负责，又重视规则和秩序。适合管理+规范并重的岗位，能把事情安排得井井有条。'
+            },
+            'C+I': {
+                career: '财务、会计、数据、档案、审计、统计、法务',
+                reason: '你严谨细致、逻辑强、追求准确。对数字、规则、信息敏感，适合需要高度精准、不能出错的工作。'
+            },
+            'A+R': {
+                career: '造型、摄影、手工、装修、设计、剪辑、烘焙',
+                reason: '你有审美，又喜欢动手做出实物。适合看得见、摸得着、能立刻看到成果的创意技术类工作。'
+            },
+            'S+I': {
+                career: '心理咨询、社工、教师、医生、职业规划、用户研究',
+                reason: '你既关心人，又喜欢研究人的行为与心理。适合理解人、帮助人、解决人的问题的专业服务工作。'
+            },
+            'R+E': {
+                career: '工程管理、技术销售、项目实施、售后技术主管',
+                reason: '你动手能力强，又有领导力和目标感，适合技术+管理结合的岗位，既能解决实际问题，又能带领团队推进任务。'
+            },
+            'A+C': {
+                career: '平面设计、排版编辑、文创产品运营、标准化创意岗',
+                reason: '你有创意和审美，又注重规则和细节，适合需要创意但又有标准化流程的创意类工作，兼顾美感和规范。'
+            },
+            '默认': {
+                career: '自由职业、创业、跨界岗位（如技术+管理、创意+销售）',
+                reason: '你的职业倾向较为多元，不局限于单一类型，适合能发挥多种优势的跨界岗位，或可以自主安排的灵活工作模式。'
+            }
+        };
+
+        // 提交按钮点击事件
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            // 1. 收集所有题目的分数（30题）
+            const scores = {};
+            for (let i = 1; i <= 30; i++) {
+                scores[`q${i}`] = getRadioValue(`q${i}`);
+            }
+
+            // 检查是否所有题目都已作答
+            for (let key in scores) {
+                if (scores[key] === null) {
+                    alert('请完成所有题目后再提交！');
+                    return;
+                }
+            }
+
+            // 2. 计算6大维度分数（每个维度5题，总分25分）
+            const tendencyScores = {
+                R: Number(scores.q16) + Number(scores.q17) + Number(scores.q18) + Number(scores.q19) + Number(scores.q20), // 现实型
+                I: Number(scores.q1) + Number(scores.q2) + Number(scores.q3) + Number(scores.q4) + Number(scores.q5),    // 研究型
+                A: Number(scores.q11) + Number(scores.q12) + Number(scores.q13) + Number(scores.q14) + Number(scores.q15), // 艺术型
+                S: Number(scores.q6) + Number(scores.q7) + Number(scores.q8) + Number(scores.q9) + Number(scores.q10),    // 社会型
+                E: Number(scores.q21) + Number(scores.q22) + Number(scores.q23) + Number(scores.q24) + Number(scores.q25), // 企业型
+                C: Number(scores.q26) + Number(scores.q27) + Number(scores.q28) + Number(scores.q29) + Number(scores.q30)  // 常规型
+            };
+
+            // 展示维度分数
+            document.getElementById('scoreR').textContent = tendencyScores.R;
+            document.getElementById('scoreI').textContent = tendencyScores.I;
+            document.getElementById('scoreA').textContent = tendencyScores.A;
+            document.getElementById('scoreS').textContent = tendencyScores.S;
+            document.getElementById('scoreE').textContent = tendencyScores.E;
+            document.getElementById('scoreC').textContent = tendencyScores.C;
+            document.getElementById('dimensionScores').style.display = 'block';
+
+            // 3. 找出分数最高的前两个维度
+            const sortedTendency = Object.entries(tendencyScores)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 2);
+            
+            const topTwo = sortedTendency.map(item => item[0]).join('+');
+
+            // 4. 获取匹配的职业和原因
+            const result = careerConfig[topTwo] || careerConfig['默认'];
+            
+            // 5. 展示结果
+            document.getElementById('tendency').textContent = topTwo;
+            document.getElementById('career').textContent = result.career;
+            document.getElementById('reason').textContent = result.reason;
+            document.getElementById('result').style.display = 'block';
+
+            // 滚动到结果区域
+            document.getElementById('dimensionScores').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 获取单选框选中的值
+        function getRadioValue(name) {
+            const radios = document.getElementsByName(name);
+            for (let radio of radios) {
+                if (radio.checked) {
+                    return radio.value;
+                }
+            }
+            return null;
+        }
+    </script>
+</body>
+</html>
